@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сборщик PDF</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" type="module"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="page-header">
+      <h1>Сборщик PDF</h1>
+      <div class="export-controls">
+        <input id="filename" type="text" maxlength="124" aria-label="Имя выходного PDF"
+               placeholder="{{ default_filename }}">
+        <button class="primary" id="export" type="button" disabled>Собрать PDF</button>
+      </div>
+    </header>
+
+    <section id="drop-zone" class="drop-zone" aria-label="Добавление файлов">
+      <p>Перетащите сюда JPG, PNG или PDF</p>
+      <div class="picker-actions">
+        <button id="choose-files" type="button">Выбрать файлы</button>
+        <button id="choose-folder" type="button">Выбрать папку</button>
+        <input id="file-picker" type="file" multiple accept=".jpg,.jpeg,.png,.pdf" hidden>
+        <input id="folder-picker" type="file" webkitdirectory multiple hidden>
+      </div>
+    </section>
+
+    <section class="queue" aria-labelledby="queue-title">
+      <div class="queue-header">
+        <h2 id="queue-title">Очередь <span id="count">0</span></h2>
+        <div class="queue-controls">
+          <label class="filter"><input id="today" type="checkbox"> Только сегодня</label>
+          <select id="ordering" aria-label="Сортировка" disabled>
+            <option value="manual">Ручной порядок</option>
+            <option value="name">По имени</option>
+            <option value="time">По времени изменения</option>
+            <option value="first-number">По первому числу</option>
+            <option value="parenthesized-number">По числу в скобках</option>
+          </select>
+          <button id="sort" type="button" disabled>Сортировать</button>
+          <button id="tiles" type="button" aria-pressed="false">Плитка</button>
+        </div>
+      </div>
+      <p id="empty" class="empty">Добавьте файлы, чтобы задать порядок страниц.</p>
+      <ol id="file-list" class="file-list"></ol>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+  </main>
+
+  <dialog id="move-dialog" aria-labelledby="move-title">
+    <form id="move-form">
+      <h2 id="move-title">Переместить файл</h2>
+      <p id="move-name" class="dialog-name"></p>
+      <label class="move-field">
+        Новая позиция
+        <input id="move-position" type="number" min="1" step="1" required autofocus>
+      </label>
+      <div class="dialog-actions">
+        <button id="cancel-move" type="button">Отмена</button>
+        <button class="primary" type="submit">Переместить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="image-dialog" aria-labelledby="image-name">
+    <div class="image-dialog-header">
+      <h2 id="image-name" class="dialog-name"></h2>
+      <form method="dialog"><button type="submit">Закрыть</button></form>
+    </div>
+    <div class="image-stage"><img id="large-image" alt=""></div>
+  </dialog>
+
+  <template id="file-row">
+    <li class="file-row">
+      <span class="position" aria-hidden="true"></span>
+      <a class="preview" target="_blank" rel="noopener noreferrer"></a>
+      <div class="file-info">
+        <span class="file-name"></span>
+        <span class="file-detail"></span>
+      </div>
+      <div class="row-actions">
+        <button type="button" data-action="up" title="Поднять">↑</button>
+        <button type="button" data-action="down" title="Опустить">↓</button>
+        <button type="button" data-action="move" title="Переместить на позицию">№</button>
+        <button type="button" data-action="rotate" title="Повернуть на 90° по часовой стрелке">↻</button>
+        <button type="button" data-action="remove" title="Убрать">×</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
