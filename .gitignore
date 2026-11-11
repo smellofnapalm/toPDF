@@ -1,0 +1,17 @@
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+/htmlcov/
+
+/.env
+/.env.*
+!/.env.example
+*.log
+*.tmp
+
+/toPDF-web.zip
+/topdf-web-image.tar
+/topdf-github.bundle
